@@ -1,0 +1,104 @@
+Instances: 1728 | train: 1382 | test: 346
+Class counts (all): {'unacc': 1210, 'acc': 384, 'good': 69, 'vgood': 65}
+Class counts (test): {'unacc': 242, 'acc': 77, 'good': 14, 'vgood': 13}
+
+===== Algorithm 1: Expert system =====
+Accuracy : 0.8786
+Macro F1 : 0.7739
+Rules    : 16   Avg. conditions per rule: 1.88
+              precision    recall  f1-score   support
+
+       unacc      1.000     0.872     0.932       242
+         acc      0.658     1.000     0.794        77
+        good      0.846     0.786     0.815        14
+       vgood      1.000     0.385     0.556        13
+
+    accuracy                          0.879       346
+   macro avg      0.876     0.761     0.774       346
+weighted avg      0.918     0.879     0.882       346
+
+Confusion matrix:
+            pred_unacc  pred_acc  pred_good  pred_vgood
+true_unacc         211        31          0           0
+true_acc             0        77          0           0
+true_good            0         3         11           0
+true_vgood           0         6          2           5
+
+===== Algorithm 2: Sequential covering =====
+Accuracy : 0.9075
+Macro F1 : 0.5576
+Rules    : 32   Avg. conditions per rule: 3.58
+              precision    recall  f1-score   support
+
+       unacc      1.000     0.971     0.985       242
+         acc      0.714     0.974     0.824        77
+        good      0.000     0.000     0.000        14
+       vgood      0.667     0.308     0.421        13
+
+    accuracy                          0.908       346
+   macro avg      0.595     0.563     0.558       346
+weighted avg      0.883     0.908     0.888       346
+
+Confusion matrix:
+            pred_unacc  pred_acc  pred_good  pred_vgood
+true_unacc         235         7          0           0
+true_acc             0        75          0           2
+true_good            0        14          0           0
+true_vgood           0         9          0           4
+
+Default class (induced): acc
+
+Learned rules:
+  L1: IF safety=high AND buying=low AND lug_boot=big AND persons=more THEN vgood
+  L2: IF safety=high AND buying=low AND persons=4 AND lug_boot=big THEN vgood
+  L3: IF safety=high AND buying=med AND maint=med AND lug_boot=big AND persons=more THEN vgood
+  L4: IF safety=high AND buying=med AND maint=low AND lug_boot=big AND persons=4 THEN vgood
+  L5: IF buying=low AND maint=med AND safety=high AND persons=4 AND lug_boot=small THEN good
+  L6: IF safety=high AND persons=4 AND buying=high AND maint=med THEN acc
+  L7: IF safety=high AND persons=4 AND buying=med AND maint=high THEN acc
+  L8: IF safety=high AND persons=4 AND buying=high AND maint=high THEN acc
+  L9: IF safety=med AND persons=4 AND maint=med AND buying=med THEN acc
+  L10: IF persons=more AND safety=high AND buying=high AND maint=low THEN acc
+  L11: IF safety=med AND persons=more AND buying=med AND maint=med THEN acc
+  L12: IF safety=high AND persons=4 AND maint=low AND buying=high THEN acc
+  L13: IF safety=med AND persons=4 AND lug_boot=big AND buying=high THEN acc
+  L14: IF persons=more AND safety=high AND maint=med AND lug_boot=big THEN acc
+  L15: IF persons=more AND safety=high AND buying=med AND maint=high THEN acc
+  L16: IF safety=med AND persons=more AND lug_boot=big AND maint=high THEN acc
+  L17: IF safety=med AND persons=4 AND buying=low AND maint=high THEN acc
+  L18: IF safety=high AND persons=4 AND maint=med AND buying=vhigh THEN acc
+  L19: IF persons=more AND safety=high AND maint=med AND buying=high THEN acc
+  L20: IF safety=med AND persons=more AND lug_boot=med AND buying=low AND maint=high THEN acc
+  L21: IF safety=low THEN unacc
+  L22: IF persons=2 THEN unacc
+  L23: IF buying=high AND maint=vhigh THEN unacc
+  L24: IF buying=vhigh AND maint=high THEN unacc
+  L25: IF lug_boot=small AND buying=high AND safety=med THEN unacc
+  L26: IF buying=vhigh AND maint=vhigh THEN unacc
+  L27: IF lug_boot=small AND doors=2 AND persons=more THEN unacc
+  L28: IF lug_boot=small AND safety=med AND maint=vhigh THEN unacc
+  L29: IF buying=vhigh AND lug_boot=small AND safety=med THEN unacc
+  L30: IF buying=high AND doors=2 AND lug_boot=med AND safety=med THEN unacc
+  L31: IF maint=high AND buying=med AND lug_boot=small THEN unacc
+
+Expert: 42 misclassified. First 8:
+buying maint doors persons lug_boot safety class predicted
+  high vhigh 5more       4    small   high unacc       acc
+   med vhigh     4       4    small    med unacc       acc
+   med  high 5more    more    small    med unacc       acc
+   med   low 5more       4      med   high vgood      good
+   med  high     2       4      med    med unacc       acc
+  high  high     3       4    small    med unacc       acc
+  high   low     3       4      med    med unacc       acc
+   med vhigh     3       4      med    med unacc       acc
+
+Induced: 32 misclassified. First 8:
+buying maint doors persons lug_boot safety class predicted
+   low   low     4    more      med    med  good       acc
+   med   low 5more       4      med   high vgood       acc
+   med  high     2       4      med    med unacc       acc
+   low   low     4       4    small   high  good       acc
+   low   med     4       4      big    med  good       acc
+   med   low 5more    more      big   high vgood       acc
+   med   low     3       4      big    med  good       acc
+  high vhigh 5more       4      big    med unacc       acc
