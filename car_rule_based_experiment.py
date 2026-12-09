@@ -4,10 +4,9 @@ Rule-Based AI experiment on the Car Evaluation dataset (CPU5006-20, SA1).
 Algorithm 1: Expert rule system (hand-written, two-stage forward chaining).
 Algorithm 2: Rule induction by sequential covering (CN2-style, Laplace precision).
 
-AI-USE DECLARATION: The structure of this script and the first draft of the
-rules were produced with help from Claude (Anthropic, 2026). All rules and
-parameters were reviewed by the author. Replace this line with your own
-statement and add the reference in the paper (Harvard style).
+AI-USE DECLARATION: Claude (Anthropic, 2026) was used to help structure this
+script and to draft the initial set of expert rules. I reviewed the code and
+the rules, ran the experiment myself, and take responsibility for the results.
 
 scikit-learn is used ONLY for the train/test split and the evaluation metrics.
 Neither algorithm uses a machine-learning classifier.
