@@ -23,3 +23,4 @@ The script uses a stratified 80/20 split with random seed 42 and writes `results
 ## Use of AI tools
 
 Claude (Anthropic, 2026) was used to help structure the script and to draft the initial set of expert rules. I reviewed the code and the rules, ran the experiment myself, and take responsibility for the results.
+- `errors_expert.csv` and `errors_induced.csv`: test cars misclassified by each system

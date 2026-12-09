@@ -162,7 +162,7 @@ def main():
            "Class counts (all): " + str(df["class"].value_counts().to_dict()),
            "Class counts (test): " + str(test["class"].value_counts().to_dict())]
 
-    # Algorithm 1 (rules fixed in advance; no training needed)
+  # Algorithm 1 (hand-written rules; no training needed)
     exp_pred = test[ATTRS].apply(expert_predict, axis=1)
     exp_len = sum(len(c) for _, c, _ in EXPERT_RULES) / len(EXPERT_RULES)
     evaluate("Algorithm 1: Expert system", test["class"], exp_pred,
